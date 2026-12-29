@@ -50,11 +50,13 @@ To simplify the process, ARC-related scripts can be installed via the dedicated 
 
 ## ARC_DiscordRelay
 15) Attach an Ender Modem to the computer.
-16) Edit "ARC_DiscordRelay.lua" and paste your Discord Webhook URL into the webhookURL variable.
-17) Edit the ARC_Manager file and add the relay's computer ID to the list. To find id, type "id" in the shell of the relay computer.
+16) Install ARC_DiscordRelay via the "ARC_Installer.lua" app.
+17) Edit "ARC_DiscordRelay.lua" and paste your Discord Webhook URL into the webhookURL variable.
+18) Refer to this guide on how to create a Discord Webhook: https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks 
+19) Edit the ARC_Manager file and add the relay's computer ID to the list. To find id, type "id" in the shell of the relay computer.
 
 ## Running The Scripts
-18) Type the file name into the computer shell. For example: "ARC_Manager.lua" and press enter.
+20) Type the file name into the computer shell. For example: "ARC_Manager.lua" and press enter.
 
 ## Setting up Automatic Program Startup
 By default, ComputerCraft programs will not run on computer startup.  
@@ -64,11 +66,17 @@ rename <your_program>.lua startup.lua
 ```
 Your program should be called "startup.lua" and will now run as the default startup program.  
 
-# Example Setup
+# Example Setups
+
 ## ARC_Monitor
-<img width="2560" height="1440" alt="2026-01-28_00 44 03" src="https://github.com/user-attachments/assets/de53771b-7d5e-4c8f-a8a8-9d8a20c8af0a" />
+<img width="3840" height="2120" alt="2026-12-28_19 30 45" src="https://github.com/user-attachments/assets/d6c930db-5f50-4404-af21-da3e32ec2564" />
+
 ## ARC_Manager
 <img width="2560" height="1440" alt="2026-01-28_00 44 33" src="https://github.com/user-attachments/assets/80e22d3a-d28d-4bc7-b924-9063c3efdb19" />
+
+## ARC_DiscordRelay
+<img width="3840" height="2120" alt="2026-12-28_19 27 10" src="https://github.com/user-attachments/assets/b24c6df5-920b-4040-b75e-0d109fb5dd33" />
+
 
 ## Black screen issue
 If the monitor screen remains black despite the program running and the correct installation, simply restart the program. It happens on the first bootup for some strange reason. 
