@@ -1,6 +1,8 @@
 -- An array of multiple different computer ID to send packages to.
 local computerTargets = {-1, -2} 
 
+local reactorName = "Fission Reactor" -- Change if you want to rename your reactor
+
 --[[
 @author Nooble12 | https://github.com/Nooble12
 @repo https://github.com/Nooble12/CC-Tweaked-Adaptive-Reactor-Control-ARC-
@@ -35,8 +37,15 @@ setBurnRate(): Number 	Set the desired reactor burn rate.
 
 local reactor
 local reactorIsOn = false
-local warningList = {}
+local warningDict = {}
 local isReactorAssembled = false
+
+--[[
+Registers the warning in the dictionary
+]]
+local function RegisterWarning(message, isSCRAM)
+    warningDict[message] = true
+end
 
 --[[
 Keeps checking for the reactor logic adapter
@@ -191,25 +200,25 @@ local function RunHardShutChecks()
     ------------------------------------------------------
     if (reactor.getTemperature() > 1100) then
         ScramReactor()
-        table.insert(warningList, "SCRAM: Maximum core temperature was exceeded.")
+        RegisterWarning("SCRAM: Maximum core temperature was exceeded.")
         return true
     end
 
     if ((reactor.getCoolantFilledPercentage() * 100) < 50) then
         ScramReactor()
-        table.insert(warningList, "SCRAM: Insufficent coolant.")
+        RegisterWarning("SCRAM: Insufficent Coolant.")
         return true
     end
 
     if ((reactor.getWasteFilledPercentage()* 100 >= 80)) then
         ScramReactor()
-        table.insert(warningList, "SCRAM: Maximum nulcear waste limit was exceeded.")
+        RegisterWarning("SCRAM: Maximum nulcear waste limit was exceeded.")
         return true
     end
 
      if ((reactor.getHeatedCoolantFilledPercentage() * 100 >= 80)) then
         ScramReactor()
-        table.insert(warningList, "SCRAM: Maximum steam limit was exceeded.")
+        RegisterWarning("SCRAM: Maximum steam limit was exceeded.")
         return true
     end
     ------------------------------------------------------
@@ -226,19 +235,19 @@ local function RunWarningChecks()
     ------------------------------------------------------
     -- Sends a warning to the monitoring computer
     if(reactor.getTemperature() > 880) then
-        table.insert(warningList, "Danger: Critical core temperature.")
+        RegisterWarning("Warning: Critical core temperature.")
     end
 
     if ((reactor.getCoolantFilledPercentage() * 100) < 70) then
-        table.insert(warningList, "Danger: Coolant is low.")
+        RegisterWarning("Warning: Coolant is low.")
     end
 
     if ((reactor.getWasteFilledPercentage()* 100 >= 80)) then
-        table.insert(warningList, "Danger: Excess nuclear waste.")
+        RegisterWarning("Warning: Excess nuclear waste.")
     end
 
      if ((reactor.getHeatedCoolantFilledPercentage() * 100 >= 70)) then
-        table.insert(warningList, "Danger: Excess steam.")
+        RegisterWarning("Warning: Excess steam.")
     end
     ------------------------------------------------------
     --- Warnings
@@ -273,12 +282,12 @@ local function RunOptiGuard(coolantTable, deltaTime)
     print("OptiGuard: Coolant loss detected")
     print("SCRAM IN: " .. math.abs((math.abs(coolantTimeLeft) - maxAllowedTime)) .. " Seconds")
     print(math.abs(coolantTimeLeft) .. " Seconds until zero coolant")
-    table.insert(warningList, "Coolant loss detected")
+    RegisterWarning("WARNING: OptiGuard Detected Coolant Loss.")
 
     -- 300 seconds or 5 minutes
     if (math.abs(coolantTimeLeft) < maxAllowedTime) then
         ScramReactor()
-        table.insert(warningList, "Optiguard Predicted Unsafe Conditions")
+        RegisterWarning("SCRAM: OptiGuard Predicted Unsafe Conditions.")
     end
 end
 
@@ -426,13 +435,13 @@ local function SendData()
         local routineTable = {}
 
         local reactorDataResult = SafeCall(GetReactorDataTable) 
-        if ((reactorDataResult and warningList ~= nil)) then
+        if ((reactorDataResult and warningDict ~= nil)) then
             for _, id in ipairs(computerTargets) do
                 table.insert(routineTable, coroutine.create(function ()
                     rednet.send(id, {
                         type = "reactorData",
                         reactorData = reactorDataResult,
-                        warningData = warningList
+                        warningData = warningDict,
                     })
                 end))
             end
@@ -440,8 +449,7 @@ local function SendData()
                 coroutine.resume(c)
             end
         end
-
-        warningList = {} -- resets the table
+        warningDict = {}
         os.sleep(0.5) -- sleep for 1/2 second to prevent server overload 
     end
 end
@@ -475,7 +483,8 @@ while true do
                 reactor.scram()
                 print("Reactor is now off")
             else
-                if (#warningList == 0) then
+                -- Checks if there are no warnings 
+                if (next(warningDict) == nil) then
                     reactor.activate()
                     print("Reactor is now on") 
                     SendOverrideResponse("Reactor Enabled", senderID)

@@ -239,8 +239,8 @@ local function UpdateMonitor(newDataTable, barTable, labelTable)
 end
 
 local function UpdateWarningTextBox(warningData)
-    for _, line in ipairs(warningData) do
-        warningTextBox:setText(line .. "\n")
+    for message, _ in pairs(warningData) do
+        warningTextBox:setText(message .. "\n")
     end
 end
 
@@ -280,7 +280,7 @@ local function ListenForPackage()
             UpdateMonitor(message.reactorData, pairTable, reactorInfoLabelTable)
             reactorSenderID = senderID
 
-            if (#message.warningData > 0) then
+            if (next(message.warningData)) then
                 UpdateWarningTextBox(message.warningData)
                 TriggerAlarm()
                 subFrame:setBackground(colors.red)
