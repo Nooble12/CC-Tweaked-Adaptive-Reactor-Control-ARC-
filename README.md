@@ -2,19 +2,27 @@
 A set of Minecraft ComputerCraft Tweaked (CC:Tweaked) scripts that provide visual and safety measures to a Mekanism Fission reactor.
 
 # Features
-1) Powered by Basalt UI Framework
+## Powered by Basalt UI Framework
 https://github.com/Pyroxenium/Basalt2 
 
-2) Real-time statistics and control via monitor
+## Real-time statistics and control via monitor
 <img width="2560" height="1440" alt="2026-01-28_00 38 21" src="https://github.com/user-attachments/assets/511bd6e2-8d64-49b1-94ca-0937be43ff3c" />
 
-3) Real-time statistics and control via a pocket computer
+## Real-time statistics and control via a pocket computer
 <img width="858" height="770" alt="image" src="https://github.com/user-attachments/assets/c52be986-ad34-4198-b354-c4d45a7d8fef" />
 
-4) Simple UI-Based Installer
+## Discord Webhook Support
+<img width="757" height="392" alt="image" src="https://github.com/user-attachments/assets/f1a02ba7-0730-41e5-a2b8-6620ff9937b4" />  
+
+Currently supports 1-way reactor to Discord warning messages.  
+In the future, clients will be able to request reactor data via Discord.
+
+## Simple UI-Based Installer
 <img width="1057" height="603" alt="image" src="https://github.com/user-attachments/assets/8376ae69-f57e-47fb-923e-88273df59783" />
 
-5) Automatic reactor SCRAM protection systems
+## Automatic reactor SCRAM protection systems
+1) Includes coolant loss prediction system.
+2) Hard shutoff checks  
 
 # Installation
 ## ARC_Installer
@@ -40,14 +48,35 @@ To simplify the process, ARC-related scripts can be installed via the dedicated 
 13) Install ARC_Mobile via the "ARC_Installer.lua" app.
 14) Computer ID is located under the "Info" tab. Refer to step 6 above on how to link the computers.
 
-## Running The Scripts
-15) Type the file name into the computer shell. For example: "ARC_Manager.lua" and press enter.
+## ARC_DiscordRelay
+15) Attach an Ender Modem to the computer.
+16) Install ARC_DiscordRelay via the "ARC_Installer.lua" app.
+17) Edit "ARC_DiscordRelay.lua" and paste your Discord Webhook URL into the webhookURL variable.
+18) Refer to this guide on how to create a Discord Webhook: https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks 
+19) Edit the ARC_Manager file and add the relay's computer ID to the list. To find id, type "id" in the shell of the relay computer.
 
-# Example Setup
+## Running The Scripts
+20) Type the file name into the computer shell. For example: "ARC_Manager.lua" and press enter.
+
+## Setting up Automatic Program Startup
+By default, ComputerCraft programs will not run on computer startup.  
+To automatically run the program on computer startup, run the following command in the terminal bellow:  
+```
+rename <your_program>.lua startup.lua
+```
+Your program should be called "startup.lua" and will now run as the default startup program.  
+
+# Example Setups
+
 ## ARC_Monitor
-<img width="2560" height="1440" alt="2026-01-28_00 44 03" src="https://github.com/user-attachments/assets/de53771b-7d5e-4c8f-a8a8-9d8a20c8af0a" />
+<img width="3840" height="2120" alt="2026-12-28_19 30 45" src="https://github.com/user-attachments/assets/d6c930db-5f50-4404-af21-da3e32ec2564" />
+
 ## ARC_Manager
 <img width="2560" height="1440" alt="2026-01-28_00 44 33" src="https://github.com/user-attachments/assets/80e22d3a-d28d-4bc7-b924-9063c3efdb19" />
+
+## ARC_DiscordRelay
+<img width="3840" height="2120" alt="2026-12-28_19 27 10" src="https://github.com/user-attachments/assets/b24c6df5-920b-4040-b75e-0d109fb5dd33" />
+
 
 ## Black screen issue
 If the monitor screen remains black despite the program running and the correct installation, simply restart the program. It happens on the first bootup for some strange reason. 
