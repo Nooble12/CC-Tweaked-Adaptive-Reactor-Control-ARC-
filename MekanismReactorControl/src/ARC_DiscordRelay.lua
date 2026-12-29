@@ -4,7 +4,7 @@
 A relay program for ARC that listens for manager messages and then sends the message(s) to a Discord server via a webhook.
 ]]
 
-local webhookURL = "https://discord.com/api/webhooks/1587298475782176778/PJmCwTAZtpqAw8B_a6My5zpHFpfI8svl4AVZ74Kg5EpexZlPIQFdtnJDcbWlxlb8BnSy"
+local webhookURL = ""
 
 
 --[[
@@ -40,9 +40,9 @@ local function SendToDiscord(message, reactorName)
    local response, err = http.post(webhookURL, textutils.serialiseJSON(payload), headers)
 
    if (response) then
-    print("Success!")
+
    else
-    print("Failed!")
+    print("Error, could not get response from webhook.")
    end
 end
 
@@ -65,14 +65,13 @@ On package receive, run UpdateMonitor function.
 ]]
 local function ListenForPackage()
     
-    local cooldown = 30 -- seconds
+    local cooldown = 15 -- seconds
     local sentWarnings = {} -- list of warnings already sent to prevent repeating.
     local lastMessage = nil
     local start_time = os.clock()
     while true do
         local senderID, message, protocol = rednet.receive(nil, 3) -- 3 seconds until disconnect if no message
         local elapsed = os.clock() - start_time
-        print(elapsed)
 
         if type(message) == "table" and message.type == "reactorData" then
             if (next(message.warningData)) then
@@ -84,14 +83,12 @@ local function ListenForPackage()
                     lastMessage = newMessage 
                     start_time = os.clock()
                 else
-                    print("Message Already Sent!")
                 end
             end
         end
 
        -- Clears the dict to prevent memory leak
         if (elapsed > cooldown) then
-            print("Clearing Table!")
             sentWarnings = {}
             start_time = os.clock()
             elapsed = 0
