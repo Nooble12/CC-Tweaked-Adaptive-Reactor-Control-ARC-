@@ -1,7 +1,8 @@
 -- An array of multiple different computer ID to send packages to.
 local computerTargets = {-1, -2} 
 
-local reactorName = "Fission Reactor" -- Change if you want to rename your reactor
+-- Change if you want to rename your reactor (Will be used for the Discord WebHook feature)
+local reactorName = "Fission Reactor"
 
 --[[
 @author Nooble12 | https://github.com/Nooble12
