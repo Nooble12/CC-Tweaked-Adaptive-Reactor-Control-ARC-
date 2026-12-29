@@ -100,7 +100,7 @@ local fileTable =
 
     {
         name = "ARC Discord Relay",
-        description = "Intercepts messages from ARC_Manager and relays reactor warnings to a Discord chat via webhook.",
+        description = "Intercepts messages from ARC_Manager and relays reactor warnings to a Discord chat via webhook.\n\nMake sure to edit the file and paste your webhook URL.",
         link = "https://raw.githubusercontent.com/Nooble12/CC-Tweaked-Adaptive-Reactor-Control-ARC-/refs/heads/ARC-V1/MekanismReactorControl/src/ARC_DiscordRelay.lua"
     }
 }

@@ -4,8 +4,8 @@
 A relay program for ARC that listens for manager messages and then sends the message(s) to a Discord server via a webhook.
 ]]
 
+-- Change this URL to your Discord webhook URL.
 local webhookURL = ""
-
 
 --[[
 Takes the warning data and turns it into a single string
