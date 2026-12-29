@@ -97,6 +97,12 @@ local fileTable =
         description = "A mobile version for ARC",
         link = "https://raw.githubusercontent.com/Nooble12/CC-Tweaked-Adaptive-Reactor-Control-ARC-/refs/heads/ARC-V1/MekanismReactorControl/src/ARC_Mobile.lua"
     },
+
+    {
+        name = "ARC Discord Relay",
+        description = "Intercepts messages from ARC_Manager and relays reactor warnings to a Discord chat via webhook.",
+        link = "https://raw.githubusercontent.com/Nooble12/CC-Tweaked-Adaptive-Reactor-Control-ARC-/refs/heads/ARC-V1/MekanismReactorControl/src/ARC_DiscordRelay.lua"
+    }
 }
 
 local buttonTable = {}
