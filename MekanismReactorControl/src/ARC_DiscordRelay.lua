@@ -4,7 +4,7 @@
 A relay program for ARC that listens for manager messages and then sends the message(s) to a Discord server via a webhook.
 ]]
 
-local webhookURL = "https://discord.com/api/webhooks/1587206369952534669/uaeCIK9MfXmUzJk-Vt20HeiTri3T6v_a2paRjOTIEJTPG_jDOg4rV4fTMaEmkfkwCFK5"
+local webhookURL = "https://discord.com/api/webhooks/1587298475782176778/PJmCwTAZtpqAw8B_a6My5zpHFpfI8svl4AVZ74Kg5EpexZlPIQFdtnJDcbWlxlb8BnSy"
 
 
 --[[
@@ -19,14 +19,14 @@ local function BuildMessage(warningData)
     return table.concat(strTable, "\n")
 end
 
-local function SendToDiscord(message)
+local function SendToDiscord(message, reactorName)
 
     local payload = 
     {
     username = "Adaptive Reactor Control",
     content = "",
     embeds = {{
-        title = "ATTENTION",
+        title = "ATTENTION: " .. reactorName,
         description = message,
         color = 16711680
     }}    
@@ -80,7 +80,7 @@ local function ListenForPackage()
                 -- Do not print the same warning for 60 seconds.
                 if (sentWarnings[newMessage] == nil) then
                     sentWarnings[newMessage] = true
-                    SendToDiscord(newMessage)
+                    SendToDiscord(newMessage, message.reactorName)
                     lastMessage = newMessage 
                     start_time = os.clock()
                 else

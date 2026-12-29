@@ -442,6 +442,7 @@ local function SendData()
                         type = "reactorData",
                         reactorData = reactorDataResult,
                         warningData = warningDict,
+                        reactorName = reactorName
                     })
                 end))
             end
